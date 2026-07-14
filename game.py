@@ -1,3 +1,6 @@
+PINS_IN_FRAME = 10
+
+
 class Game:
     def __init__(self):
         self._rolls = []
@@ -9,9 +12,13 @@ class Game:
         total = 0
         i = 0
         while i < len(self._rolls):
+            if self._rolls[i] == PINS_IN_FRAME:
+                total += PINS_IN_FRAME + self._rolls[i + 1] + self._rolls[i + 2]
+                i += 1
+                continue
             first, second = self._rolls[i], self._rolls[i + 1]
-            if first + second == 10:
-                total += 10 + self._rolls[i + 2]
+            if first + second == PINS_IN_FRAME:
+                total += PINS_IN_FRAME + self._rolls[i + 2]
             else:
                 total += first + second
             i += 2
