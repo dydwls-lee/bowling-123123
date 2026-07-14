@@ -1,37 +1,40 @@
-# Plan.md — Cycle: Step 0. 프로젝트 준비
+# Plan.md — Cycle: Step 1. 거터 게임 (모든 롤이 0)
 
 > 참고: Windows 파일시스템은 대소문자를 구분하지 않아 `PLAN.md`(전체 로드맵)와
 > `Plan.md`(사이클별 계획)가 동일한 파일을 가리킵니다. 전체 로드맵은 git 커밋 이력
 > (`d145bff`)에 보존되어 있으며, 이 파일은 이제부터 TDD 스킬의 사이클별 Plan.md로 사용합니다.
 
+## 이전 사이클
+- Step 0 완료 (커밋 `6705692`): `Game` 클래스 최소 스캐폴딩
+
 ## 목표 (Goal)
-`test_game.py`에서 `game.py`의 `Game` 클래스를 import하고 인스턴스화할 수 있다.
-(아직 스코어링 로직은 없음 — 최소 스캐폴딩만 구성)
+모든 롤이 0핀인 게임(거터 게임, 20롤)에서 `score()`가 0을 반환한다.
 
 ## 범위 (Scope)
 **포함:**
-- `test_game.py` 생성
-- `Game` 클래스를 import하여 인스턴스를 생성하는 테스트 1개
-- 테스트를 통과시키는 최소한의 `game.py` (`Game` 클래스, `roll`/`score` 메서드 골격 — 본문은 최소한으로, 아직 규칙 구현 없음)
+- `roll(pins)`이 호출된 롤을 기록한다.
+- `score()`가 기록된 롤들의 합을 반환한다. (거터 게임 한정 — 스페어/스트라이크 규칙 없음)
 
 **제외:**
-- 점수 계산 로직 전체 (Step 1 이후에서 다룸)
-- 예외/유효성 검사 (kata 범위 밖, CLAUDE.md 명시)
+- 스페어/스트라이크 처리 (Step 3, 4에서 다룸)
+- 10번째 프레임 예외 처리 (Step 6)
+- 프레임 분할 로직 자체는 아직 필요 없음 (Step 2에서 오픈 프레임 다룰 때 도입)
 
 ## 이번 사이클 테스트 목록
-1. `test_game_can_be_instantiated`
-   - `Game()`을 생성해도 예외가 발생하지 않는다.
-   - (assert는 인스턴스가 `None`이 아님을 확인하는 정도로 최소화)
+1. `test_gutter_game_scores_zero`
+   - 20번 `roll(0)` 호출 후 `score()`가 `0`을 반환한다.
 
 ## 예상 구현 방향
 ```python
-# game.py
 class Game:
+    def __init__(self):
+        self._rolls = []
+
     def roll(self, pins: int) -> None:
-        pass
+        self._rolls.append(pins)
 
     def score(self) -> int:
-        pass
+        return sum(self._rolls)
 ```
 
 ---
