@@ -1,4 +1,5 @@
 PINS_IN_FRAME = 10
+NUMBER_OF_FRAMES = 10
 
 
 class Game:
@@ -11,7 +12,7 @@ class Game:
     def score(self) -> int:
         total = 0
         i = 0
-        while i < len(self._rolls):
+        for _ in range(NUMBER_OF_FRAMES):
             if self._rolls[i] == PINS_IN_FRAME:
                 total += PINS_IN_FRAME + self._rolls[i + 1] + self._rolls[i + 2]
                 i += 1

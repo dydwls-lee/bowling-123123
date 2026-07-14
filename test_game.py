@@ -55,3 +55,25 @@ def test_spare_followed_by_strike():
     for _ in range(14):
         game.roll(0)
     assert game.score() == 44
+
+
+def test_ten_pin_frame_with_spare_gets_one_fill_ball():
+    game = Game()
+    for _ in range(9):
+        game.roll(3)
+        game.roll(4)
+    game.roll(6)
+    game.roll(4)
+    game.roll(5)
+    assert game.score() == 78
+
+
+def test_ten_pin_frame_with_strike_gets_two_fill_balls():
+    game = Game()
+    for _ in range(9):
+        game.roll(3)
+        game.roll(4)
+    game.roll(10)
+    game.roll(5)
+    game.roll(3)
+    assert game.score() == 81
