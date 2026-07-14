@@ -11,3 +11,14 @@ def test_gutter_game_scores_zero():
     for _ in range(20):
         game.roll(0)
     assert game.score() == 0
+
+
+def test_one_spare_followed_by_normal_rolls():
+    game = Game()
+    game.roll(5)
+    game.roll(5)
+    game.roll(3)
+    game.roll(4)
+    for _ in range(16):
+        game.roll(0)
+    assert game.score() == 20
