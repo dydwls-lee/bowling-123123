@@ -77,3 +77,10 @@ def test_ten_pin_frame_with_strike_gets_two_fill_balls():
     game.roll(5)
     game.roll(3)
     assert game.score() == 81
+
+
+def test_perfect_game_scores_300():
+    game = Game()
+    for _ in range(12):
+        game.roll(10)
+    assert game.score() == 300
