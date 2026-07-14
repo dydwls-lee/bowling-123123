@@ -1,6 +1,9 @@
 class Game:
+    def __init__(self):
+        self._rolls = []
+
     def roll(self, pins: int) -> None:
-        pass
+        self._rolls.append(pins)
 
     def score(self) -> int:
-        pass
+        return sum(self._rolls)

@@ -4,3 +4,10 @@ from game import Game
 def test_game_can_be_instantiated():
     game = Game()
     assert game is not None
+
+
+def test_gutter_game_scores_zero():
+    game = Game()
+    for _ in range(20):
+        game.roll(0)
+    assert game.score() == 0
