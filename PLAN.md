@@ -1,4 +1,46 @@
-# PLAN.md — Bowling Game Score Calculator (TDD)
+# Plan.md — Cycle: Step 0. 프로젝트 준비
+
+> 참고: Windows 파일시스템은 대소문자를 구분하지 않아 `PLAN.md`(전체 로드맵)와
+> `Plan.md`(사이클별 계획)가 동일한 파일을 가리킵니다. 전체 로드맵은 git 커밋 이력
+> (`d145bff`)에 보존되어 있으며, 이 파일은 이제부터 TDD 스킬의 사이클별 Plan.md로 사용합니다.
+
+## 목표 (Goal)
+`test_game.py`에서 `game.py`의 `Game` 클래스를 import하고 인스턴스화할 수 있다.
+(아직 스코어링 로직은 없음 — 최소 스캐폴딩만 구성)
+
+## 범위 (Scope)
+**포함:**
+- `test_game.py` 생성
+- `Game` 클래스를 import하여 인스턴스를 생성하는 테스트 1개
+- 테스트를 통과시키는 최소한의 `game.py` (`Game` 클래스, `roll`/`score` 메서드 골격 — 본문은 최소한으로, 아직 규칙 구현 없음)
+
+**제외:**
+- 점수 계산 로직 전체 (Step 1 이후에서 다룸)
+- 예외/유효성 검사 (kata 범위 밖, CLAUDE.md 명시)
+
+## 이번 사이클 테스트 목록
+1. `test_game_can_be_instantiated`
+   - `Game()`을 생성해도 예외가 발생하지 않는다.
+   - (assert는 인스턴스가 `None`이 아님을 확인하는 정도로 최소화)
+
+## 예상 구현 방향
+```python
+# game.py
+class Game:
+    def roll(self, pins: int) -> None:
+        pass
+
+    def score(self) -> int:
+        pass
+```
+
+---
+승인해 주시면 위 테스트부터 RED(실패 확인) → GREEN 순으로 진행하겠습니다.
+
+---
+---
+
+## (참고) 기존 PLAN.md 전체 로드맵 — 이하 원문 보존
 
 CLAUDE.md의 요구사항을 기반으로, 프레임별로 난이도를 높여가며 테스트를 먼저 작성하고
 최소 구현으로 통과시킨 뒤 리팩터링하는 순서로 진행한다. 각 스텝은 Red → Green → Refactor
