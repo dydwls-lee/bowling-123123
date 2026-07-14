@@ -32,3 +32,26 @@ def test_one_strike_followed_by_normal_rolls():
     for _ in range(16):
         game.roll(0)
     assert game.score() == 24
+
+
+def test_two_consecutive_strikes_followed_by_normal_rolls():
+    game = Game()
+    game.roll(10)
+    game.roll(10)
+    game.roll(3)
+    game.roll(4)
+    for _ in range(14):
+        game.roll(0)
+    assert game.score() == 47
+
+
+def test_spare_followed_by_strike():
+    game = Game()
+    game.roll(5)
+    game.roll(5)
+    game.roll(10)
+    game.roll(3)
+    game.roll(4)
+    for _ in range(14):
+        game.roll(0)
+    assert game.score() == 44
